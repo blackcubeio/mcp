@@ -62,12 +62,15 @@ return [
 
 `allowedHosts` (default `[]`) lists the host names the endpoint answers to; any other `Host` header gets a 403. Left empty, only the host of the current request is allowed. An application usually fills it from a comma-separated environment variable (`MCP_ALLOWED_HOSTS="cms.example.com, localhost"`, split on `/\s*,\s*/`).
 
-Run the migrations, then create a key. Scopes are dboard permissions: `MCP:CONNECT` is mandatory, the others are the permissions the tools gate on (`McpAddon::getScopes()` lists them all). The token is printed once.
+Run the migrations, then create a key. Scopes are dboard permissions: `MCP:CONNECT` is mandatory, the others are the permissions the tools gate on (`McpAddon::getScopes()` lists them all), and `tools/list` only shows the tools the key can call. The token is printed once.
 
 ```bash
 php yii.php migrate:up
-php yii.php mcp:keyCreate --name="content agent" --scopes=MCP:CONNECT,CONTENT:VIEW
+php yii.php mcp:keyCreate --name="content agent" \
+    --scopes=MCP:CONNECT,CONTENT:VIEW,CONTENT:CREATE,CONTENT:UPDATE,SLUG:VIEW,SLUG:CREATE,TYPE:VIEW,ELASTICSCHEMA:VIEW,LANGUAGE:VIEW,HOST:VIEW
 ```
+
+A key that writes content needs the four `*:VIEW` scopes at the end: the tool descriptions send the agent to `type.list`, `elasticSchema.list`, `language.list` and `host.list` to resolve the ids, and those tools are gated on `TYPE:VIEW`, `ELASTICSCHEMA:VIEW`, `LANGUAGE:VIEW` and `HOST:VIEW`.
 
 `mcp:keyList`, `mcp:keyRevoke` and `mcp:keyGc` complete the console side; the dboard "MCP keys" screen does the same, rotation included.
 
@@ -88,6 +91,20 @@ Point the MCP client at the endpoint (Streamable HTTP) with the token as a beare
 ```
 
 An OAuth2-capable client needs no key: it discovers the authorization server from `/.well-known/oauth-protected-resource/mcp`, registers itself and asks an administrator for consent.
+
+From a script the transport is plain HTTP: `POST` the JSON-RPC `initialize` call to the endpoint with `Authorization: Bearer <token>`, `Content-Type: application/json` and `Accept: application/json, text/event-stream`; the response carries an `Mcp-Session-Id` header that every following call (`tools/list`, `tools/call`) sends back as a request header.
+
+```bash
+curl -s -D headers.txt http://localhost:8080/mcp \
+    -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
+    -H 'Accept: application/json, text/event-stream' \
+    --data '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"probe","version":"0.1"}}}'
+SESSION="$(grep -i '^mcp-session-id:' headers.txt | sed 's/^[^:]*: *//' | tr -d '\r')"
+curl -s http://localhost:8080/mcp \
+    -H "Authorization: Bearer $TOKEN" -H "Mcp-Session-Id: $SESSION" -H 'Content-Type: application/json' \
+    -H 'Accept: application/json, text/event-stream' \
+    --data '{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}'
+```
 
 ## Tests
 

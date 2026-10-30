@@ -17,6 +17,8 @@
 
 Console (`config/console/params.php:17-24`): `mcp:keyCreate --name= --scopes=A,B [--ttl-days=]`, `mcp:keyList [--show-expired]`, `mcp:keyRevoke --id=`, `mcp:keyGc` (`src/Commands/*.php`).
 
+`tools/list` only returns the tools whose `PERMISSIONS` the key holds. A key meant to write content (`CONTENT:VIEW`, `CONTENT:CREATE`, `CONTENT:UPDATE`, `SLUG:VIEW`, `SLUG:CREATE`) also needs `TYPE:VIEW`, `ELASTICSCHEMA:VIEW`, `LANGUAGE:VIEW` and `HOST:VIEW`: the tool descriptions point the agent to `type.list`, `elasticSchema.list`, `language.list` and `host.list` to resolve ids, and without those scopes the lookups are hidden. A revoked key answers 401 on the next request.
+
 ## dboard addon (`src/Dboard/McpAddon.php`)
 
 `McpAddon` implements the four dboard addon interfaces (`:42`):
