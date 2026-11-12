@@ -6,7 +6,7 @@
 |---|---|---|
 | Endpoint path, locale, TTLs, allowed hosts, server name and version | `blackcube/mcp` params | no code |
 | A new tool | a class with `NAME`, `PERMISSIONS`, `description()`, `inputSchema()`, `handle()`, listed in a `Registry::TOOLS` subclass constant and a `McpServerFactory` reading it; or a subclass of a `Commons\Abstract*` with its own `TYPE` / schema hooks | another entity, another verb |
-| Tool permissions | the `PERMISSIONS` constant: any dboard or addon permission name; `McpAddon::getScopes()` publishes them automatically | finer gating |
+| Tool permissions | the `PERMISSIONS` constant: any dboard, module or add-on permission name; `McpAddon::getScopes()` publishes them automatically | finer gating |
 | Element serialization | `AbstractGet::serializedRelations()`, `AbstractUpdate::nodeFieldsSchema()`, `AbstractCreate::extraFieldsSchema()` | other relations or fields |
 | Forms | `AbstractElementForm::extraFields()` / `extraRules()`, `PatchScenarioTrait` on any bridge form | validation of new fields |
 | Credential validation | bind `Mcp\Server\Transport\Http\OAuth\AuthorizationTokenValidatorInterface` to another class in the host DI (`config/common/di.php:37`) | other token formats |
