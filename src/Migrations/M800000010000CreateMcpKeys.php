@@ -24,7 +24,7 @@ use Yiisoft\Db\Schema\Column\ColumnBuilder;
  * @license https://www.blackcube.io/license
  * @link https://www.blackcube.io
  */
-class M000000010000CreateMcpKeys implements RevertibleMigrationInterface
+class M800000010000CreateMcpKeys implements RevertibleMigrationInterface
 {
     public function up(MigrationBuilder $b): void
     {
