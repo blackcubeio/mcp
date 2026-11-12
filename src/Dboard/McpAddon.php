@@ -10,11 +10,13 @@ declare(strict_types=1);
 
 namespace Blackcube\Mcp\Dboard;
 
-use Blackcube\Dboard\Addons\AddonOauth2Interface;
-use Blackcube\Dboard\Addons\AddonRbacInterface;
-use Blackcube\Dboard\Addons\AddonRoutesInterface;
-use Blackcube\Dboard\Addons\AddonSidebarInterface;
+use Blackcube\Dboard\Interfaces\AddonConfigureInterface;
+use Blackcube\Dboard\Interfaces\Oauth2Interface;
+use Blackcube\Dboard\Interfaces\RbacInterface;
+use Blackcube\Dboard\Interfaces\RoutesInterface;
+use Blackcube\Dboard\Interfaces\SidebarInterface;
 use Blackcube\Dboard\Middlewares\JwtAuthMiddleware;
+use Blackcube\Dcore\Addons\AddonInterface;
 use Blackcube\Mcp\Dboard\Handlers\Keys\Create as KeysCreate;
 use Blackcube\Mcp\Dboard\Handlers\Keys\Delete as KeysDelete;
 use Blackcube\Mcp\Dboard\Handlers\Keys\DeleteInit as KeysDeleteInit;
@@ -31,17 +33,38 @@ use Yiisoft\Router\UrlGeneratorInterface;
 use Yiisoft\Translator\TranslatorInterface;
 
 /**
- * The MCP admin addon for dboard: contributes its RBAC, its sidebar entry, its
- * key-management routes and its OAuth2 population. dboard discovers it through
- * its config 'addons'.
+ * The MCP add-on: declared to dcore by the params of the package ('blackcube/dcore' =>
+ * 'addons' => 'mcp'), it carries its migrations, and for dboard its RBAC, its sidebar entry,
+ * its key-management routes, its configuration screen and its OAuth2 population.
  *
  * @copyright 2010-2026 Blackcube - Philippe Gaultier
  * @license https://www.blackcube.io/license
  * @link https://www.blackcube.io
  */
-class McpAddon implements AddonRbacInterface, AddonSidebarInterface, AddonRoutesInterface, AddonOauth2Interface
+class McpAddon implements AddonInterface, RbacInterface, SidebarInterface, RoutesInterface, Oauth2Interface, AddonConfigureInterface
 {
+    public const ID = 'mcp';
     public const POPULATION = 'mcp';
+
+    public static function getName(): string
+    {
+        return 'MCP';
+    }
+
+    public static function getPackage(): string
+    {
+        return 'blackcube/mcp';
+    }
+
+    public static function getMigrationsNamespace(): ?string
+    {
+        return 'Blackcube\\Mcp\\Migrations';
+    }
+
+    public static function getConfigureRoute(): string
+    {
+        return 'mcp.keys';
+    }
 
     public static function getRbac(): string
     {

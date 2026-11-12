@@ -22,30 +22,10 @@ The server publishes its protected resource metadata (RFC 9728) under `/.well-kn
 composer require blackcube/mcp
 ```
 
-The package is a dboard addon. Its DI, routes and parameters are merged by `yiisoft/config`; the host application declares the addon and its migrations in its parameters:
+The package is a dcore add-on administered by dboard. Its DI, routes and parameters are merged by `yiisoft/config`, and it declares itself to dcore (`'blackcube/dcore' => ['addons' => ['mcp' => McpAddon::class]]`): the host application declares nothing about it, its migrations are played by its activation, never by `migrate:up`. The host sets its own parameters:
 
 ```php
-use Blackcube\Mcp\Dboard\McpAddon;
-
 return [
-    'yiisoft/db-migration' => [
-        'sourceNamespaces' => [
-            'Blackcube\\Dboard\\Migrations',
-            'Blackcube\\Dcore\\Migrations',
-            'Blackcube\\Mcp\\Migrations',
-        ],
-    ],
-    'blackcube/dboard' => [
-        'addons' => [
-            'mcp' => [
-                'rbac' => [McpAddon::class, 'getRbac'],
-                'sidebar' => [McpAddon::class, 'getSidebar'],
-                'routes' => [McpAddon::class, 'getRoutesGroup'],
-                'population' => [McpAddon::class, 'getPopulation'],
-                'scopes' => [McpAddon::class, 'getScopes'],
-            ],
-        ],
-    ],
     'blackcube/mcp' => [
         'endpoint' => '/mcp',
         'locale' => 'en',
@@ -62,12 +42,14 @@ return [
 
 `allowedHosts` (default `[]`) lists the host names the endpoint answers to; any other `Host` header gets a 403. Left empty, only the host of the current request is allowed. An application usually fills it from a comma-separated environment variable (`MCP_ALLOWED_HOSTS="cms.example.com, localhost"`, split on `/\s*,\s*/`).
 
-Run the migrations, then create a key. Scopes are dboard permissions: `MCP:CONNECT` is mandatory, the others are the permissions the tools gate on (`McpAddon::getScopes()` lists them all). The token is printed once.
+The endpoint and its metadata document answer 404 until the add-on is active. Activate the add-on, from the Addons screen of dboard or from the console (migrations, registry row and permissions in one go), then create a key. Scopes are dboard permissions: `MCP:CONNECT` is mandatory, the others are the permissions the tools gate on (`McpAddon::getScopes()` lists them all). The token is printed once.
 
 ```bash
-php yii.php migrate:up
+php yii.php dboard:addonActivate mcp
 php yii.php mcp:keyCreate --name="content agent" --scopes=MCP:CONNECT,CONTENT:VIEW
 ```
+
+A base migrated under the former migration names: run `php yii.php upgrade` first, the activation then writes the registry row alone.
 
 `mcp:keyList`, `mcp:keyRevoke` and `mcp:keyGc` complete the console side; the dboard "MCP keys" screen does the same, rotation included.
 

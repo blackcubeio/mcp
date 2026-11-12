@@ -1,4 +1,4 @@
-# mcp — Keys and addon
+# mcp — Keys and add-on
 
 ## MCP keys
 
@@ -17,14 +17,18 @@
 
 Console (`config/console/params.php:17-24`): `mcp:keyCreate --name= --scopes=A,B [--ttl-days=]`, `mcp:keyList [--show-expired]`, `mcp:keyRevoke --id=`, `mcp:keyGc` (`src/Commands/*.php`).
 
-## dboard addon (`src/Dboard/McpAddon.php`)
+## dboard add-on (`src/Dboard/McpAddon.php`)
 
-`McpAddon` implements the four dboard addon interfaces (`:42`):
+`McpAddon` (id `mcp`, `:46`) implements the dcore `AddonInterface` and the five dboard interfaces `RbacInterface`, `SidebarInterface`, `RoutesInterface`, `Oauth2Interface`, `AddonConfigureInterface` (`:44`). The package declares it under `blackcube/dcore.addons` (`config/common/params.php:17-24`); what follows exists while the add-on is active (`integration.md`, `blackcube/dboard` `llm-doc/addons.md`):
 
+- `getName()` → `MCP`, `getPackage()` → `blackcube/mcp` (version shown on the Addons screen), `getMigrationsNamespace()` → `Blackcube\Mcp\Migrations`, played by the activation (`:49-62`).
 - `getRbac()` → `McpRbac` (`MCP:CONNECT`, `MCP:CREATE`, `MCP:DELETE`, `MCP:UPDATE`, `MCP:VIEW`, role `MCP:MANAGER`, `src/Dboard/McpRbac.php:25-30`).
-- `getPopulation()` → `mcp`; `getScopes()` → `MCP:CONNECT` plus the `PERMISSIONS` of every registered tool (`:62-71`): the scopes a client may be granted on the population and the scopes a key may carry.
-- `getSidebar()` → an "MCP keys" entry for holders of `MCP:VIEW` (`:73-93`).
-- `getRoutesGroup()` → `/mcp/keys` (`MCP:VIEW`), `/keys/create` (`MCP:CREATE`), `/keys/{id}/edit` (`MCP:UPDATE`), `/keys/{id}/delete` GET + DELETE (`MCP:DELETE`), `/keys/{id}/rotate` GET + POST (`MCP:UPDATE`), under the dboard prefix (`:95-146`).
+- `getPopulation()` → `mcp`; `getScopes()` → `MCP:CONNECT` plus the `PERMISSIONS` of every registered tool (`:85-94`): the scopes a client may be granted on the population and the scopes a key may carry.
+- `getSidebar()` → an "MCP keys" entry for holders of `MCP:VIEW` (`:96-116`).
+- `getRoutesGroup()` → `/mcp/keys` (`MCP:VIEW`), `/keys/create` (`MCP:CREATE`), `/keys/{id}/edit` (`MCP:UPDATE`), `/keys/{id}/delete` GET + DELETE (`MCP:DELETE`), `/keys/{id}/rotate` GET + POST (`MCP:UPDATE`), under the dboard prefix (`:118-169`).
+- `getConfigureRoute()` → `mcp.keys` (`:64`): the `Configure` button of the Addons screen opens the keys list.
+
+Deactivating the add-on drops `mcpKeys`: every key is lost, the OAuth2 clients registered on the `mcp` population are removed, the endpoint and its metadata route answer `404` (`server.md`).
 
 Screens: `Dboard\Handlers\Keys\{Index,Create,Edit,DeleteInit,Delete,RotateInit,Rotate}` on `AbstractKeysHandler`, which injects `ApiKeyService`, renders from `@mcp/Dboard/Views` inside the dboard layout and groups the published scopes by role for the checkboxes (`src/Dboard/Handlers/AbstractKeysHandler.php:61-80`); `Dboard\Forms\KeyForm` (`name`, `ttlDays`, `dateExpire`, `scopes`, scenarios create / edit).
 

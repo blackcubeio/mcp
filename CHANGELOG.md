@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Changed
+
+- The package declares itself to dcore as an add-on (`'blackcube/dcore' => ['addons' => ['mcp' => McpAddon::class]]` in its own params): the host no longer copies the block of callables nor lists `Blackcube\Mcp\Migrations` in its `sourceNamespaces`. `McpAddon` carries `Blackcube\Dcore\Addons\AddonInterface` (name, package, migrations namespace) and `AddonConfigureInterface` (the MCP keys screen); dboard activates it from its Addons screen or by `dboard:addonActivate mcp`, playing its migrations and its permissions.
+- The endpoint and its metadata route go behind `AddonRoutingMiddleware` of dboard, like the dboard routes of the add-on: they answer 404 while the add-on is inactive.
+- The migrations are named `M8` + 11 digits (`M800000010000CreateMcpKeys`, `M800000010001SeedMcpTranslations`, `M800000010002AddMissingMcpTranslations`): the type digit 8 of the add-ons. `Upgrades\RenameMigrations`, declared in `'blackcube/dcore' => 'upgrades'`, rewrites the history of an existing base through the `upgrade` command of dcore, before the activation.
+- `AddMissingMcpTranslations` is revertible, with a `down()` that leaves the keys: the `down()` of the seed removes the whole category at deactivation.
+
 ## [1.0.2] - 2026-10-28
 
 ### Changed

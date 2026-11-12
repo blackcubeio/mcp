@@ -8,7 +8,20 @@ declare(strict_types=1);
  * @link https://www.blackcube.io
  */
 
+use Blackcube\Mcp\Dboard\McpAddon;
+use Blackcube\Mcp\Upgrades\RenameMigrations;
+
 return [
+    // The package declares itself to dcore as an add-on: dboard shows it, activates it and
+    // plays its migrations. `upgrade` rewrites the history of a base migrated under the former names.
+    'blackcube/dcore' => [
+        'addons' => [
+            McpAddon::ID => McpAddon::class,
+        ],
+        'upgrades' => [
+            RenameMigrations::class,
+        ],
+    ],
     'blackcube/mcp' => [
         'endpoint' => '/mcp',
         'locale' => 'en',
