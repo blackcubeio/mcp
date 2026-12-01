@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.0.4] - 2026-12-01
+
+### Fixed
+
+- The `Close` button of the dialog that shows a new token closes it: it carries `data-dialog="close"`, the attribute the dialog listens to, instead of `data-modal="close"`.
+
 ## [1.0.3] - 2026-11-12
 
 ### Changed
