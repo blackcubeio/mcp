@@ -29,7 +29,7 @@ use Yiisoft\Translator\TranslatorInterface;
         <?php echo Bleet::button($translator->translate('Close', category: 'mcp'))
             ->secondary()
             ->fieldData([
-                'modal' => 'close',
+                'dialog' => 'close',
             ]); ?>
     </div>
 </div>
