@@ -29,7 +29,7 @@
     "prefer-stable": true,
     "require": {
         "php": "^8.2",
-        "mcp/sdk": "^0.10",
+        "mcp/sdk": "^0.9",
         "blackcube/active-record": "^1.0",
         "blackcube/dboard": "^1.0",
         "blackcube/dcore": "^1.0",
