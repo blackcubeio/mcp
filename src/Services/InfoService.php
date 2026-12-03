@@ -220,7 +220,7 @@ class InfoService
                 'model' => Language::class,
             ],
             'Parameter' => [
-                'role' => 'Global key/value setting addressed by domain + name (e.g. PROJECT.NAME).',
+                'role' => 'Global key/value setting addressed by domain + name (e.g. PROJECT.NAME). A name ending with a dot and a language id in upper case (SUMMARY.FR) holds the value for that language.',
                 'model' => Parameter::class,
             ],
             'Author' => [

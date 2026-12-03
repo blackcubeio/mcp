@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-03
+
+### Changed
+
+- The parameter tools and `info.model` say how a parameter is given per language: its name ends with a dot and the language id in upper case (`SUMMARY.FR`), as dcore reads it.
+
 ## [1.1.0] - 2026-12-02
 
 ## [1.0.4] - 2026-12-01
