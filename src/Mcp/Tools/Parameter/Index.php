@@ -29,7 +29,7 @@ class Index
 
     public static function description(): string
     {
-        return 'List the global parameters (key/value settings addressed by domain + name, e.g. PROJECT.NAME).';
+        return 'List the global parameters (key/value settings addressed by domain + name, e.g. PROJECT.NAME). A name ending with a dot and a language id in upper case (SUMMARY.FR) holds the value for that language; the plain name is the default.';
     }
 
     /**
