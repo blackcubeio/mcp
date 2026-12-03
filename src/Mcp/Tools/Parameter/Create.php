@@ -55,7 +55,7 @@ class Create
                 ],
                 'name' => [
                     'type' => 'string',
-                    'description' => 'Parameter name, e.g. NAME',
+                    'description' => 'Parameter name, e.g. NAME; end it with a dot and a language id in upper case for a value per language, e.g. SUMMARY.FR',
                 ],
                 'value' => [
                     'type' => 'string',
