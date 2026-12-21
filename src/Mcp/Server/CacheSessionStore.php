@@ -11,14 +11,14 @@ declare(strict_types=1);
 namespace Blackcube\Mcp\Mcp\Server;
 
 use Mcp\Server\Session\SessionStoreInterface;
-use Psr\SimpleCache\CacheInterface;
 use Symfony\Component\Uid\Uuid;
+use Yiisoft\Cache\CacheInterface;
 
 /**
- * MCP session store backed by the host PSR-16 cache.
+ * MCP session store backed by the Yii cache of the host.
  *
- * Persists sessions across PHP-FPM requests when a cache is configured (e.g.
- * Redis); expiration is handled by the cache TTL.
+ * Persists sessions across PHP-FPM requests in the persistent cache the host
+ * configures (e.g. Redis); expiration is handled by the cache TTL.
  *
  * @copyright 2010-2026 Blackcube - Philippe Gaultier
  * @license https://www.blackcube.io/license
@@ -35,24 +35,24 @@ class CacheSessionStore implements SessionStoreInterface
 
     public function exists(Uuid $id): bool
     {
-        return $this->cache->has($this->key($id));
+        return $this->cache->psr()->has($this->key($id));
     }
 
     public function read(Uuid $id): string|false
     {
-        $sessionData = $this->cache->get($this->key($id));
+        $sessionData = $this->cache->psr()->get($this->key($id));
 
         return is_string($sessionData) === true ? $sessionData : false;
     }
 
     public function write(Uuid $id, string $sessionData): bool
     {
-        return $this->cache->set($this->key($id), $sessionData, $this->ttl);
+        return $this->cache->psr()->set($this->key($id), $sessionData, $this->ttl);
     }
 
     public function destroy(Uuid $id): bool
     {
-        return $this->cache->delete($this->key($id));
+        return $this->cache->psr()->delete($this->key($id));
     }
 
     /**

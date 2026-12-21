@@ -21,7 +21,7 @@
 'blackcube/mcp' => ['allowedHosts' => ['cms.example.com']],
 ```
 
-`allowedHosts` empty means the host of the current request only; any other `Host` header is refused by `DnsRebindingProtectionMiddleware` (`src/Handlers/Mcp.php:59-71`).
+`allowedHosts` empty means the host of the current request only; any other `Host` header is refused by `DnsRebindingProtectionMiddleware` (`src/Handlers/Mcp.php:71-83`).
 
 ## Activation
 
