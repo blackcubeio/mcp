@@ -22,13 +22,21 @@ use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\RequestHandlerInterface;
 use Psr\Log\LoggerInterface;
-use Psr\SimpleCache\CacheInterface;
+use Psr\SimpleCache\CacheInterface as PsrCacheInterface;
+use RuntimeException;
+use Yiisoft\Cache\ArrayCache;
+use Yiisoft\Cache\CacheInterface;
 
 /**
  * Runs the MCP Streamable HTTP transport once authentication has passed.
  *
  * The granted scopes (carried by the access token the authorization step
  * attaches) drive which tools the server exposes.
+ *
+ * The sessions need the Yii cache of the host on a persistent handler (e.g.
+ * RedisCache set as Psr\SimpleCache\CacheInterface): without a cache, or on
+ * an ArrayCache that forgets everything between two requests, the
+ * configuration is wrong and the request ends in an error.
  *
  * @copyright 2010-2026 Blackcube - Philippe Gaultier
  * @license https://www.blackcube.io/license
@@ -50,6 +58,10 @@ class Mcp implements RequestHandlerInterface
 
     public function handle(ServerRequestInterface $request): ResponseInterface
     {
+        if ($this->isCachePersistent() === false) {
+            throw new RuntimeException('MCP sessions need a persistent cache: set Psr\\SimpleCache\\CacheInterface to a shared cache such as RedisCache, an ArrayCache loses them between two requests.');
+        }
+
         $scopes = [];
         $accessToken = $request->getAttribute(AccessToken::class);
         if ($accessToken instanceof AccessToken) {
@@ -79,5 +91,21 @@ class Mcp implements RequestHandlerInterface
         $httpResponse = McpServerFactory::create($this->cache, $scopes, $this->scopeGuard, $this->container, $this->serverInfo)->run($transport);
 
         return $httpResponse;
+    }
+
+    /**
+     * The Yii cache is there and its handler outlives the request: the handler is the
+     * Psr\SimpleCache\CacheInterface of the container, which yiisoft/cache defines as an
+     * ArrayCache until the host sets its own.
+     */
+    protected function isCachePersistent(): bool
+    {
+        $cachePersistent = false;
+        if ($this->cache !== null && $this->container->has(PsrCacheInterface::class) === true) {
+            $cacheHandler = $this->container->get(PsrCacheInterface::class);
+            $cachePersistent = ($cacheHandler instanceof ArrayCache) === false;
+        }
+
+        return $cachePersistent;
     }
 }
