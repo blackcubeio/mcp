@@ -1,6 +1,6 @@
 # Blackcube MCP
 
-MCP server exposing the content administration operations of the Blackcube ecosystem, on top of [`blackcube/dcore`](https://github.com/blackcubeio/dcore). Opaque MCP keys or OAuth2 access tokens issued by the dboard authorization server, tools gated on dboard permissions, Streamable HTTP transport mounted as a PSR-15 middleware.
+MCP server exposing the content administration operations of the Blackcube ecosystem, on top of [`blackcube/dcore`](https://github.com/blackcubeio/dcore). Opaque MCP keys or OAuth2 access tokens issued by the dboard authorization server, tools gated on dboard permissions, Streamable HTTP transport served by a PSR-15 handler, the action of the endpoint route.
 
 You generate an MCP key, or let an LLM client register itself and ask an administrator for consent; then the agent drives the content tree, blocs, taxonomy and discoverability through `dcore` — no parallel data path, no business logic duplicated.
 
