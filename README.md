@@ -38,6 +38,8 @@ return [
 
 `Psr\Clock\ClockInterface` is expected from the host application (`blackcube/oauth2` provides one); the package does not bind it.
 
+The MCP sessions live in the Yii cache of the host: `Psr\SimpleCache\CacheInterface` must be bound to a persistent handler such as `RedisCache`; without it, or on the default `ArrayCache`, the endpoint answers an error 500.
+
 `locale` (default `en`) is set on the translator for the endpoint only: every message sent back to the client, validation errors included, stays in that locale whatever the application locale.
 
 `allowedHosts` (default `[]`) lists the host names the endpoint answers to; any other `Host` header gets a 403. Left empty, only the host of the current request is allowed. An application usually fills it from a comma-separated environment variable (`MCP_ALLOWED_HOSTS="cms.example.com, localhost"`, split on `/\s*,\s*/`).

@@ -30,7 +30,7 @@ Console (`config/console/params.php:17-24`): `mcp:keyCreate --name= --scopes=A,B
 
 Deactivating the add-on drops `mcpKeys`: every key is lost, the OAuth2 clients registered on the `mcp` population are removed, the endpoint and its metadata route answer `404` (`server.md`).
 
-Screens: `Dboard\Handlers\Keys\{Index,Create,Edit,DeleteInit,Delete,RotateInit,Rotate}` on `AbstractKeysHandler`, which injects `ApiKeyService`, renders from `@mcp/Dboard/Views` inside the dboard layout and groups the published scopes by role for the checkboxes (`src/Dboard/Handlers/AbstractKeysHandler.php:61-80`); `Dboard\Forms\KeyForm` (`name`, `ttlDays`, `dateExpire`, `scopes`, scenarios create / edit).
+Screens: `Dboard\Handlers\Keys\{Index,Create,Edit}` on `AbstractKeysHandler`, which injects `ApiKeyService`, renders from `@mcp/Dboard/Views` inside the dboard layout and groups the published scopes by role for the checkboxes (`src/Dboard/Handlers/AbstractKeysHandler.php:61-80`); `DeleteInit` and `RotateInit`, the confirmation modals, on the dboard `AbstractPanel`; `Delete` (revokes) and `Rotate` on the dboard `AbstractAjaxHandler`: they implement `process(): Output` of the `blackcube/handler` pipeline and answer the dialog with `Bleet\Enums\DialogResponseAction` (`Close`, `Keep` to show the new token) (`src/Dboard/Handlers/Keys/Delete.php:77-95`, `Rotate.php:81-114`); `Dboard\Forms\KeyForm` (`name`, `ttlDays`, `dateExpire`, `scopes`, scenarios create / edit).
 
 ## OAuth2 clients
 

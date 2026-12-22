@@ -12,12 +12,13 @@ namespace Blackcube\Mcp\Dboard\Handlers\Keys;
 
 use Blackcube\Dboard\Components\ActionModel;
 use Blackcube\Dboard\DboardConfig;
+use Blackcube\Handler\Output;
 use Blackcube\Handler\OutputType;
 use Blackcube\Dboard\Handlers\Commons\AbstractAjaxHandler;
 use Blackcube\Mcp\Models\ApiKey;
 use Blackcube\Mcp\Services\ApiKeyService;
 use Blackcube\Bleet\Bleet;
-use Blackcube\Bleet\Enums\DialogAction;
+use Blackcube\Bleet\Enums\DialogResponseAction;
 use Blackcube\Bleet\Enums\DialogType;
 use Blackcube\Bleet\Enums\UiLevel;
 use Blackcube\Bleet\Helper\AureliaCommunication;
@@ -74,14 +75,14 @@ class Rotate extends AbstractAjaxHandler
         ];
     }
 
-    protected function handleMethod(): void
+    /**
+     * {@inheritdoc}
+     */
+    protected function process(): Output
     {
         $rotated = $this->apiKeyService->rotate($this->models['main']->getId());
         $this->newToken = $rotated['token'] ?? null;
-    }
 
-    protected function prepareOutputData(): array
-    {
         $content = (string) $this->viewRenderer
             ->withViewPath($this->aliases->get('@mcp/Dboard/Views'))
             ->withLayout(null)
@@ -91,27 +92,24 @@ class Rotate extends AbstractAjaxHandler
             ])
             ->getBody();
 
-        return [
-            'type' => OutputType::Json->value,
-            'data' => [
-                ...AureliaCommunication::dialog(DialogAction::Keep),
-                ...AureliaCommunication::dialogContent(Bleet::dialogFrame(DialogType::Modal)
-                    ->title($this->translator->translate('New token', category: 'mcp'))
-                    ->success()
-                    ->content($content)
-                    ->render()),
-                ...AureliaCommunication::ajaxify(
-                    'mcp-keys-list',
-                    $this->urlGenerator->generate('mcp.keys'),
-                ),
-                ...AureliaCommunication::toast(
-                    $this->translator->translate('Success', category: 'dboard-common'),
-                    $this->translator->translate('Key "{name}" rotated.', [
-                        'name' => $this->models['main']->getName(),
-                    ], 'mcp'),
-                    UiLevel::Success,
-                ),
-            ],
-        ];
+        return new Output(OutputType::Json, [
+            ...AureliaCommunication::dialog(DialogResponseAction::Keep),
+            ...AureliaCommunication::dialogContent(Bleet::dialogFrame(DialogType::Modal)
+                ->title($this->translator->translate('New token', category: 'mcp'))
+                ->success()
+                ->content($content)
+                ->render()),
+            ...AureliaCommunication::ajaxify(
+                'mcp-keys-list',
+                $this->urlGenerator->generate('mcp.keys'),
+            ),
+            ...AureliaCommunication::toast(
+                $this->translator->translate('Success', category: 'dboard-common'),
+                $this->translator->translate('Key "{name}" rotated.', [
+                    'name' => $this->models['main']->getName(),
+                ], 'mcp'),
+                UiLevel::Success,
+            ),
+        ]);
     }
 }
