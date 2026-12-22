@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /**
- * @copyright 2010-2026 Blackcube - Philippe Gaultier
+ * @copyright 2010-2027 Blackcube - Philippe Gaultier
  * @license https://www.blackcube.io/license
  * @link https://www.blackcube.io
  */
@@ -16,21 +16,16 @@ use Blackcube\Mcp\Mcp\Tools;
 use Mcp\Schema\ServerCapabilities;
 use Mcp\Server;
 use Psr\Container\ContainerInterface;
-use Psr\SimpleCache\CacheInterface;
-use Yiisoft\Aliases\Aliases;
-use Yiisoft\Cache\ArrayCache;
-use Yiisoft\Cache\File\FileCache;
+use Yiisoft\Cache\CacheInterface;
 
 /**
  * Builds the MCP server. Only the tools granted to the current key are
  * registered, so tools/list naturally exposes the authorized surface.
  *
- * Sessions persist across requests via the host cache when it is shared; an
- * in-memory cache (ArrayCache) is swapped for a filesystem cache under the
- * runtime alias, so persistence holds with or without a shared application
- * cache.
+ * Sessions persist across requests in the Yii cache of the host, which the
+ * Mcp handler has checked to be persistent.
  *
- * @copyright 2010-2026 Blackcube - Philippe Gaultier
+ * @copyright 2010-2027 Blackcube - Philippe Gaultier
  * @license https://www.blackcube.io/license
  * @link https://www.blackcube.io
  */
@@ -39,13 +34,10 @@ class McpServerFactory
     /**
      * @param string[] $scopes
      */
-    public static function create(?CacheInterface $cache, array $scopes, ScopeGuard $scopeGuard, ContainerInterface $container, ServerInfo $serverInfo): Server
+    public static function create(CacheInterface $cache, array $scopes, ScopeGuard $scopeGuard, ContainerInterface $container, ServerInfo $serverInfo): Server
     {
         $builder = Server::builder()->setServerInfo($serverInfo->name, $serverInfo->version)->setContainer($container);
         $builder->setInstructions(self::instructions());
-        if ($cache === null || $cache instanceof ArrayCache) {
-            $cache = new FileCache($container->get(Aliases::class)->get('@runtime') . '/mcp/cache');
-        }
         $builder->setSession(new CacheSessionStore($cache));
 
         $surface = [];
