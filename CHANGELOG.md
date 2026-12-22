@@ -4,8 +4,11 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-22
+
 ### Changed
 
+- Requires `blackcube/bleet`, `blackcube/dboard` and `blackcube/handler` `^2.0`.
 - Declares the packages its code uses and used to receive through other dependencies: `blackcube/bleet`, `psr/clock`,
   `psr/log`, `yiisoft/data-response`, `yiisoft/html`, `yiisoft/http`, `yiisoft/router`, `yiisoft/translator`,
   `yiisoft/validator`.
