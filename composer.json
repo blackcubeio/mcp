@@ -30,6 +30,7 @@
     "require": {
         "php": "^8.2",
         "blackcube/active-record": "^1.0",
+        "blackcube/bleet": "^1.0",
         "blackcube/bridge-form-model": "^1.0",
         "blackcube/dboard": "^1.0",
         "blackcube/dcore": "^1.0",
