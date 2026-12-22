@@ -3,7 +3,7 @@
 ## Split
 
 - Package: the endpoint, authentication, tools, services, forms, key management (console and dboard screens), the add-on and its declaration to `blackcube/dcore`, migrations, translations.
-- Application: a Yii3 application with `blackcube/dboard` configured, `Psr\Clock\ClockInterface` bound (`blackcube/oauth2` provides one; the package does not bind it, `config/common/di.php:32-34`), a shared PSR-16 cache for sessions, the activation of the add-on.
+- Application: a Yii3 application with `blackcube/dboard` configured, `Psr\Clock\ClockInterface` bound (`blackcube/oauth2` provides one; the package does not bind it, `config/common/di.php:32-34`), the Yii cache (`Yiisoft\Cache\CacheInterface`) on a persistent handler, set as `Psr\SimpleCache\CacheInterface` (`RedisCache` for instance), for the sessions: without it, or on an `ArrayCache`, the endpoint answers an error 500 (`src/Handlers/Mcp.php:61-63`, `:101-110`), the activation of the add-on.
 
 ## config-plugin (`config/configuration.php:12-20`)
 
@@ -31,13 +31,13 @@ The package declares the add-on itself (`config/common/params.php:17-24`): the a
 ./yii dboard:addonActivate mcp
 ```
 
-or the `Activate` button of the dboard Addons screen (`blackcube/dboard` `llm-doc/addons.md`). The activation plays the migrations of `McpAddon::getMigrationsNamespace()` (`src/Dboard/McpAddon.php:59`), writes the registry row and syncs the RBAC items. `./yii migrate/up` never plays them. Until the activation, the endpoint and its metadata route answer `404`.
+or the `Activate` button of the dboard Addons screen (`blackcube/dboard` `llm-doc/addons.md`). The activation plays the migrations of `McpAddon::getMigrationsNamespace()` (`src/Dboard/McpAddon.php:59`), writes the registry row and syncs the RBAC items. `./yii migrate:up` never plays them. Until the activation, the endpoint and its metadata route answer `404`.
 
 | Migration | Does |
 |---|---|
 | `M800000010000CreateMcpKeys` | table `mcpKeys` (`:31`) |
-| `M800000010001SeedMcpTranslations` | the `mcp` translations into the dboard `yii_source_message` / `yii_message` tables, skipped when those tables are absent (`:33-83`) |
-| `M800000010002AddMissingMcpTranslations` | the translations added since (`:37-97`) |
+| `M800000010001SeedMcpTranslations` | the `mcp` translations into the dboard `yii_source_message` / `yii_message` tables, skipped when those tables are absent (`:34-91`) |
+| `M800000010002AddMissingMcpTranslations` | the translations added since (`:37-94`) |
 
 The three are revertible: the deactivation plays them down (`mcpKeys` and its keys are dropped, the `mcp` translations deleted), removes the OAuth2 clients of the `mcp` population and the `MCP:*` RBAC items; the endpoint answers `404` again.
 

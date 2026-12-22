@@ -2,7 +2,7 @@
 
 ## Registry and abstracts
 
-`Mcp\Tools\Registry::TOOLS` lists the 68 tool classes (`src/Mcp/Tools/Registry.php:28-97`); `McpServerFactory` registers the granted ones and `InfoService` derives the `tools` section of `info.model` from the same list (`src/Services/InfoService.php:127-137`). A tool is a class with `NAME`, `PERMISSIONS`, `TYPE` (content / tag) for the shared ones, `description()`, `inputSchema()` and `handle(...)` whose parameters mirror the schema; it returns an array or a `CallToolResult::error([...])` (`src/Mcp/Tools/Commons/AbstractGet.php:63-83`).
+`Mcp\Tools\Registry::TOOLS` lists the 68 tool classes (`src/Mcp/Tools/Registry.php:28-97`); `McpServerFactory` registers the granted ones and `InfoService` derives the `tools` section of `info.model` from the same list (`src/Services/InfoService.php:127-146`). A tool is a class with `NAME`, `PERMISSIONS`, `TYPE` (content / tag) for the shared ones, `description()`, `inputSchema()` and `handle(...)` whose parameters mirror the schema; it returns an array or a `CallToolResult::error([...])` (`src/Mcp/Tools/Commons/AbstractGet.php:63-83`).
 
 | Abstract (`src/Mcp/Tools/Commons/`) | `handle()` | Service |
 |---|---|---|

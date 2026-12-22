@@ -5,7 +5,7 @@
 1. `AddonRoutingMiddleware::of(McpAddon::ID)` of `blackcube/dboard` answers `404` while the add-on is inactive, before any other middleware of the route (`config/routes.php:35`); active means declared and a row in the dcore `addons` table (`AddonService::isActive()`).
 2. `Middlewares\Locale` sets the translator locale to the `locale` param (`src/Middlewares/Locale.php:35-40`).
 3. `Middlewares\Authentication` wraps the SDK `AuthorizationMiddleware` with `AuthorizationTokenValidator` and the resource metadata of the request; a refused request answers `401` / `403` with the `WWW-Authenticate` hint pointing at the metadata document (`src/Middlewares/Authentication.php:38-42`).
-4. `Handlers\Mcp` reads the `AccessToken` request attribute for the granted scopes, builds the transport middleware stack (`CorsMiddleware`, `DnsRebindingProtectionMiddleware` on `allowedHosts`, the request host when the param is empty), creates the `StreamableHttpTransport` and runs the server built by `McpServerFactory` (`src/Handlers/Mcp.php:59-94`).
+4. `Handlers\Mcp` refuses a missing Yii cache or an `ArrayCache` handler with a `RuntimeException` (an error 500), reads the `AccessToken` request attribute for the granted scopes, builds the transport middleware stack (`CorsMiddleware`, `DnsRebindingProtectionMiddleware` on `allowedHosts`, the request host when the param is empty), creates the `StreamableHttpTransport` and runs the server built by `McpServerFactory` (`src/Handlers/Mcp.php:59-94`).
 
 ## Authentication (`src/Services/AuthorizationTokenValidator.php`)
 
