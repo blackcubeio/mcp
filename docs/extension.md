@@ -63,6 +63,6 @@ A tool of your own therefore declares permissions the package already publishes.
 | Complete-list semantics of `blocs` | `ElementService::update()` deletes the blocs left out |
 | Closed input schemas | `additionalProperties: false` forced on every tool |
 | Capabilities | Tools, logging, completions; no resources, no prompts |
-| Session lifetime | 3600 seconds, set by `McpServerFactory` |
+| Session lifetime | 3600 seconds, the default TTL of `CacheSessionStore`, which `McpServerFactory` does not override |
 | Server instructions | `McpServerFactory::instructions()`, private |
 | Tree depth | Contents 99 levels, tags 2, menus 4, llm menus 3 |

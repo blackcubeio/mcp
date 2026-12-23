@@ -79,7 +79,7 @@ endpoint with the access token it receives.
 - **Container**: the Yii container, so a tool is built by the container and its constructor takes services.
 - **Instructions**: a short text the agent receives at `initialize`: start with `info.model`, routes are opaque ids,
   `@store/path/file.ext` values are file references, nothing is deleted where no `delete` verb exists, the typical
-  write flow and the complete list of blocs.
+  write flow, with the rule that the `blocs` list is complete.
 - **Tools**: every class of `Mcp\Tools\Registry::TOOLS` whose `PERMISSIONS` intersect the scopes of the credential
   (`ScopeGuard::isGranted()`: one permission is enough). `tools/list` therefore returns the authorized surface only.
 - **Closed schemas**: `additionalProperties: false` is set on every object of every input schema. An argument with a
@@ -100,7 +100,7 @@ when the `Psr\SimpleCache\CacheInterface` of the container is missing or is an `
 ## Tool list notifications
 
 The server has no open stream to push a message on its own. `ToolListChangedNotifier`, the event dispatcher of the
-server, keeps a fingerprint of the tool surface (names and input schemas) in the session. On each response, when the
+server, keeps a fingerprint of the tool surface (names, descriptions and input schemas) in the session. On each response, when the
 current fingerprint differs from the stored one, it queues a `notifications/tools/list_changed` notification that
 leaves with the response. A key whose scopes were edited, or an administrator whose permissions changed, gets the
 notification on the next request and the client reloads `tools/list` without opening a new session.

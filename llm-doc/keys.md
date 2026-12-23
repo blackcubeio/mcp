@@ -17,6 +17,8 @@
 
 Console (`config/console/params.php:17-24`): `mcp:keyCreate --name= --scopes=A,B [--ttl-days=]`, `mcp:keyList [--show-expired]`, `mcp:keyRevoke --id=`, `mcp:keyGc` (`src/Commands/*.php`).
 
+`tools/list` only returns the tools whose `PERMISSIONS` the key holds. A key meant to write content (`CONTENT:VIEW`, `CONTENT:CREATE`, `CONTENT:UPDATE`, `SLUG:VIEW`, `SLUG:CREATE`) also needs `TYPE:VIEW`, `ELASTICSCHEMA:VIEW`, `LANGUAGE:VIEW` and `HOST:VIEW`: the tool descriptions point the agent to `type.list`, `elasticSchema.list`, `language.list` and `host.list` to resolve ids, and without those scopes the lookups are hidden. A revoked key answers 401 on the next request.
+
 ## dboard add-on (`src/Dboard/McpAddon.php`)
 
 `McpAddon` (id `mcp`, `:46`) implements the dcore `AddonInterface` and the five dboard interfaces `RbacInterface`, `SidebarInterface`, `RoutesInterface`, `Oauth2Interface`, `AddonConfigureInterface` (`:44`). The package declares it under `blackcube/dcore.addons` (`config/common/params.php:17-24`); what follows exists while the add-on is active (`integration.md`, `blackcube/dboard` `llm-doc/addons.md`):
