@@ -49,7 +49,7 @@ A base migrated under the former `M0…` names runs `./yii upgrade` first: `Upgr
 {"mcpServers": {"blackcube": {"type": "http", "url": "https://cms.example.com/mcp", "headers": {"Authorization": "Bearer <token>"}}}}
 ```
 
-The token is an MCP key (`mcp:keyCreate` or the dboard screen) or a dboard access token obtained through the OAuth2 flow discovered from `/.well-known/oauth-protected-resource/mcp` (`README.md:56-72`).
+The token is an MCP key (`mcp:keyCreate` or the dboard screen) or a dboard access token obtained through the OAuth2 flow discovered from `/.well-known/oauth-protected-resource/mcp` (`README.md:60-76`).
 
 ## Tests
 
