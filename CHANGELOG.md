@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Documentation
+
+- Key scopes: a key that writes content also needs `TYPE:VIEW`, `ELASTICSCHEMA:VIEW`, `LANGUAGE:VIEW` and `HOST:VIEW` for the lookup tools the descriptions point to (`README.md`, `llm-doc/keys.md`); the scripted transport (`Mcp-Session-Id` returned by `initialize`) is described in the README.
+
 ## [2.0.0] - 2026-12-22
 
 ### Changed
