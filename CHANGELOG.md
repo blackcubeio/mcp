@@ -2,14 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
-## [Unreleased]
+## [2.0.0] - 2026-12-23
 
 ### Changed
 
 - The major version follows the Blackcube 2.0.0 packages.
 - Requires `blackcube/active-record`, `blackcube/bleet`, `blackcube/bridge-form-model`, `blackcube/dboard`,
   `blackcube/dcore`, `blackcube/handler` and `blackcube/injector` `^2.0`.
-- Declares the packages its code uses and used to receive through other dependencies: `blackcube/bleet`, `psr/clock`,
+- Declares the packages its code uses and used to receive through other dependencies: `psr/clock`,
   `psr/log`, `yiisoft/data-response`, `yiisoft/html`, `yiisoft/http`, `yiisoft/router`, `yiisoft/translator`,
   `yiisoft/validator`.
 - Requires `yiisoft/event-dispatcher`, which the models use through `EventsTrait`; it was only a development dependency.
