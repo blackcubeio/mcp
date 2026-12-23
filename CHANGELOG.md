@@ -4,15 +4,11 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
-### Documentation
-
-- Key scopes: a key that writes content also needs `TYPE:VIEW`, `ELASTICSCHEMA:VIEW`, `LANGUAGE:VIEW` and `HOST:VIEW` for the lookup tools the descriptions point to (`README.md`, `llm-doc/keys.md`); the scripted transport (`Mcp-Session-Id` returned by `initialize`) is described in the README.
-
-## [2.0.0] - 2026-12-22
-
 ### Changed
 
-- Requires `blackcube/bleet`, `blackcube/dboard` and `blackcube/handler` `^2.0`.
+- The major version follows the Blackcube 2.0.0 packages.
+- Requires `blackcube/active-record`, `blackcube/bleet`, `blackcube/bridge-form-model`, `blackcube/dboard`,
+  `blackcube/dcore`, `blackcube/handler` and `blackcube/injector` `^2.0`.
 - Declares the packages its code uses and used to receive through other dependencies: `blackcube/bleet`, `psr/clock`,
   `psr/log`, `yiisoft/data-response`, `yiisoft/html`, `yiisoft/http`, `yiisoft/router`, `yiisoft/translator`,
   `yiisoft/validator`.
@@ -25,6 +21,10 @@ All notable changes to this project will be documented in this file.
   `blackcube/bleet` (it was `DialogAction`).
 - The dboard handlers of the keys implement `process(): Output`, the pipeline of `blackcube/handler` the dboard handlers
   now run.
+
+### Documentation
+
+- Key scopes: a key that writes content also needs `TYPE:VIEW`, `ELASTICSCHEMA:VIEW`, `LANGUAGE:VIEW` and `HOST:VIEW` for the lookup tools the descriptions point to (`README.md`, `llm-doc/keys.md`); the scripted transport (`Mcp-Session-Id` returned by `initialize`) is described in the README.
 
 ## [1.1.1] - 2026-12-03
 
