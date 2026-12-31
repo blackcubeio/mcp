@@ -28,10 +28,10 @@
 The package declares the add-on itself (`config/common/params.php:17-24`): the application copies no `addons` block and adds no namespace to `yiisoft/db-migration.sourceNamespaces`. The add-on is activated once per base:
 
 ```bash
-./yii dboard:addonActivate mcp
+php yii.php dboard:addonActivate mcp
 ```
 
-or the `Activate` button of the dboard Addons screen (`blackcube/dboard` `llm-doc/addons.md`). The activation plays the migrations of `McpAddon::getMigrationsNamespace()` (`src/Dboard/McpAddon.php:59`), writes the registry row and syncs the RBAC items. `./yii migrate:up` never plays them. Until the activation, the endpoint and its metadata route answer `404`.
+or the `Activate` button of the dboard Addons screen (`blackcube/dboard` `llm-doc/addons.md`). The activation plays the migrations of `McpAddon::getMigrationsNamespace()` (`src/Dboard/McpAddon.php:59`), writes the registry row and syncs the RBAC items. `php yii.php migrate:up` never plays them. Until the activation, the endpoint and its metadata route answer `404`.
 
 | Migration | Does |
 |---|---|
@@ -41,7 +41,7 @@ or the `Activate` button of the dboard Addons screen (`blackcube/dboard` `llm-do
 
 The three are revertible: the deactivation plays them down (`mcpKeys` and its keys are dropped, the `mcp` translations deleted), removes the OAuth2 clients of the `mcp` population and the `MCP:*` RBAC items; the endpoint answers `404` again.
 
-A base migrated under the former `M0…` names runs `./yii upgrade` first: `Upgrades\RenameMigrations` rewrites the three names in the migration history (`src/Upgrades/RenameMigrations.php:29-36`), the activation then writes the registry row alone.
+A base migrated under the former `M0…` names runs `php yii.php upgrade` first: `Upgrades\RenameMigrations` rewrites the three names in the migration history (`src/Upgrades/RenameMigrations.php:29-36`), the activation then writes the registry row alone.
 
 ## Client
 
