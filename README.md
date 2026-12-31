@@ -1,8 +1,44 @@
 # Blackcube MCP
 
-MCP server exposing the content administration operations of the Blackcube ecosystem, on top of [`blackcube/dcore`](https://github.com/blackcubeio/dcore). Opaque MCP keys or OAuth2 access tokens issued by the dboard authorization server, tools gated on dboard permissions, Streamable HTTP transport served by a PSR-15 handler, the action of the endpoint route.
+[![License](https://img.shields.io/badge/license-BSD--3--Clause-blue.svg)](LICENSE.md)
+[![Packagist Version](https://img.shields.io/packagist/v/blackcube/mcp.svg)](https://packagist.org/packages/blackcube/mcp)
+
+MCP server for Blackcube CMS: an AI agent creates and edits content, under the permissions of the admin panel.
+
+It exposes the content administration operations of the Blackcube ecosystem, on top of [`blackcube/dcore`](https://github.com/blackcubeio/dcore). Opaque MCP keys or OAuth2 access tokens issued by the dboard authorization server, tools gated on dboard permissions, Streamable HTTP transport served by a PSR-15 handler, the action of the endpoint route.
 
 You generate an MCP key, or let an LLM client register itself and ask an administrator for consent; then the agent drives the content tree, blocs, taxonomy and discoverability through `dcore` — no parallel data path, no business logic duplicated.
+
+## Where mcp sits
+
+```
+┌──────────────────────┐
+│ mcp ← you are here    │
+│ MCP server            │
+└───────────┬──────────┘
+            ↓
+   ┌──────────────────┐
+   │      dboard      │
+   │ (rights, OAuth2) │
+   └────────┬─────────┘
+            ↓
+       ┌──────────┐
+       │  dcore   │
+       │ (data)   │
+       └──────────┘
+            ↓
+            DB
+```
+
+## Requirements
+
+- PHP 8.2+
+- A Yii3 application with [`blackcube/dboard`](https://github.com/blackcubeio/dboard) configured
+- A persistent cache, see the Quickstart
+
+## Getting started
+
+mcp is not used alone. The [Yii3](https://github.com/blackcubeio/starter) starter requires dboard and this package.
 
 ## Authentication
 
@@ -12,9 +48,6 @@ Two credentials open the server, both carrying dboard permissions:
 - an OAuth2 access token issued by the dboard authorization server, for LLM clients: the client registers itself (RFC 7591), sends the administrator to the consent screen (authorization code + PKCE), and receives a token bounded by the permissions that administrator holds. The bound is checked again on every request: a right lost in dboard is lost on the server at once.
 
 The server publishes its protected resource metadata (RFC 9728) under `/.well-known/oauth-protected-resource` followed by the endpoint path, and points at `/dboard/oauth/mcp`, its population on the dboard side. Each tool declares the dboard permissions it gates on (`PERMISSIONS`), and `MCP:CONNECT` is required for any credential.
-
-[![License](https://img.shields.io/badge/license-BSD--3--Clause-blue.svg)](LICENSE.md)
-[![Packagist Version](https://img.shields.io/packagist/v/blackcube/mcp.svg)](https://packagist.org/packages/blackcube/mcp)
 
 ## Quickstart
 
@@ -88,6 +121,17 @@ curl -s http://localhost:8080/mcp \
     -H 'Accept: application/json, text/event-stream' \
     --data '{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}'
 ```
+
+## Documentation
+
+- [Overview](docs/index.md)
+- [Installation](docs/installation.md) — requirements, persistent cache, activation
+- [Server](docs/server.md) — the endpoint, from the HTTP request to the MCP server that answers it
+- [Tools](docs/tools.md) — the tools of the server, what they expect
+- [Keys and add-on](docs/keys.md) — MCP keys, their permissions, their expiration
+- [Integration](docs/integration.md) — what the package brings to the host application, what stays with the host
+- [Extension](docs/extension.md) — what the host can change
+- [llm-doc/](llm-doc/index.md) for LLMs
 
 ## Tests
 
