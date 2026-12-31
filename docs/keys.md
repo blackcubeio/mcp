@@ -60,10 +60,10 @@ An expired or revoked key answers `401` on the endpoint.
 ## Console commands
 
 ```bash
-./yii mcp:keyCreate --name="content agent" --scopes=MCP:CONNECT,CONTENT:VIEW,CONTENT:UPDATE --ttl-days=30
-./yii mcp:keyList --show-expired
-./yii mcp:keyRevoke --id=3
-./yii mcp:keyGc
+php yii.php mcp:keyCreate --name="content agent" --scopes=MCP:CONNECT,CONTENT:VIEW,CONTENT:UPDATE --ttl-days=30
+php yii.php mcp:keyList --show-expired
+php yii.php mcp:keyRevoke --id=3
+php yii.php mcp:keyGc
 ```
 
 | Command | Options |
