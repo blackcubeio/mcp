@@ -65,13 +65,13 @@ An application usually fills `allowedHosts` from an environment variable, for in
 
 The package is a dcore add-on with the id `mcp`. It declares itself in its own params
 (`'blackcube/dcore' => ['addons' => ['mcp' => McpAddon::class]]`): the host copies no `addons` block and adds no
-migration namespace to `yiisoft/db-migration`. `./yii migrate:up` plays the migrations of the host, dcore and dboard,
-never the ones of this package: the activation of the add-on plays them.
+migration namespace to `yiisoft/db-migration`. `php yii.php migrate:up` plays the migrations of the host, dcore and
+dboard, never the ones of this package: the activation of the add-on plays them.
 
 The add-on is activated once per base, from the Addons screen of dboard (`Activate`) or from the console:
 
 ```bash
-./yii dboard:addonActivate mcp
+php yii.php dboard:addonActivate mcp
 ```
 
 The activation plays the migrations of `Blackcube\Mcp\Migrations`, writes the registry row of the add-on and
@@ -83,7 +83,7 @@ synchronises the RBAC items (`MCP:*`). Until then, the endpoint and its metadata
 | `M800000010001SeedMcpTranslations` | Writes the `mcp` translations (de, en, es, fr, it, pt) into the dboard tables `yii_source_message` / `yii_message`; skipped when those tables are absent |
 | `M800000010002AddMissingMcpTranslations` | Adds the `mcp` translations missing from a base seeded earlier |
 
-The three migrations are revertible. Deactivating the add-on (Addons screen or `./yii dboard:addonDeactivate mcp`)
+The three migrations are revertible. Deactivating the add-on (Addons screen or `php yii.php dboard:addonDeactivate mcp`)
 drops `mcpKeys` with every key, deletes the `mcp` translations, removes the OAuth2 clients registered on the `mcp`
 population and the `MCP:*` RBAC items; the endpoint answers `404` again.
 
@@ -92,8 +92,8 @@ upgrade the package declares, `Blackcube\Mcp\Upgrades\RenameMigrations`. The act
 alone, without replaying the migrations:
 
 ```bash
-./yii upgrade
-./yii dboard:addonActivate mcp
+php yii.php upgrade
+php yii.php dboard:addonActivate mcp
 ```
 
 ## First key
@@ -102,7 +102,7 @@ Create a key from the "MCP keys" screen of dboard or from the console. The scope
 `MCP:CONNECT` is mandatory. The token is printed once and cannot be recovered.
 
 ```bash
-./yii mcp:keyCreate --name="content agent" --scopes=MCP:CONNECT,CONTENT:VIEW
+php yii.php mcp:keyCreate --name="content agent" --scopes=MCP:CONNECT,CONTENT:VIEW
 ```
 
 See [keys.md](keys.md) for the lifecycle of a key and the published scopes.
