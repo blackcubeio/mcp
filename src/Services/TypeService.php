@@ -56,13 +56,14 @@ class TypeService
      * @param array<int, int>|null $elasticSchemaIds
      * @return array<string, mixed>
      */
-    public function create(string $name, ?string $handler, bool $contentAllowed, bool $tagAllowed, ?array $elasticSchemaIds): array
+    public function create(string $name, ?string $handler, bool $contentAllowed, bool $tagAllowed, bool $noLanguage, ?array $elasticSchemaIds): array
     {
         $this->assertElasticSchemaIds($elasticSchemaIds);
         $provided = [
             'name' => $name,
             'contentAllowed' => $contentAllowed,
             'tagAllowed' => $tagAllowed,
+            'noLanguage' => $noLanguage,
         ];
         if ($handler !== null) {
             $provided['handler'] = $handler;
@@ -105,7 +106,7 @@ class TypeService
      * @param array<int, int>|null $elasticSchemaIds
      * @return array<string, mixed>
      */
-    public function update(int $id, ?string $name, ?bool $contentAllowed, ?bool $tagAllowed, ?array $elasticSchemaIds): array
+    public function update(int $id, ?string $name, ?bool $contentAllowed, ?bool $tagAllowed, ?bool $noLanguage, ?array $elasticSchemaIds): array
     {
         $type = Type::query()->andWhere([
             'id' => $id,
@@ -124,6 +125,9 @@ class TypeService
         }
         if ($tagAllowed !== null) {
             $provided['tagAllowed'] = $tagAllowed;
+        }
+        if ($noLanguage !== null) {
+            $provided['noLanguage'] = $noLanguage;
         }
         $form = new TypeForm();
         $form->setScenario('edit');
@@ -219,6 +223,7 @@ class TypeService
             'handler' => $type->getHandler(),
             'contentAllowed' => $type->isContentAllowed(),
             'tagAllowed' => $type->isTagAllowed(),
+            'noLanguage' => $type->isNoLanguage(),
             'elasticSchemas' => $elasticSchemaRefs,
         ];
     }
