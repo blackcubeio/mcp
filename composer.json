@@ -33,7 +33,7 @@
         "blackcube/bleet": "^2.0",
         "blackcube/bridge-form-model": "^2.0",
         "blackcube/dboard": "^2.0",
-        "blackcube/dcore": "^2.0",
+        "blackcube/dcore": "^2.1",
         "blackcube/handler": "^2.0",
         "blackcube/injector": "^2.0",
         "guzzlehttp/guzzle": "^8.6",
