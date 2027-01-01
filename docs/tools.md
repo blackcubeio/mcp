@@ -130,8 +130,8 @@ The menu tree is capped at 4 levels, the llm menu tree at 3 (root, category, dat
 | Tool | Permission | Arguments | Does |
 |---|---|---|---|
 | `type.list` | `TYPE:VIEW` | | The page types with their allowed schemas |
-| `type.create` | `TYPE:CREATE` | `name*`, `handler`, `contentAllowed`, `tagAllowed`, `elasticSchemas` | Creates a type |
-| `type.update` | `TYPE:UPDATE` | `id*`, `name`, `contentAllowed`, `tagAllowed`, `elasticSchemas` | Changes the given fields; `elasticSchemas` replaces the list |
+| `type.create` | `TYPE:CREATE` | `name*`, `handler`, `contentAllowed`, `tagAllowed`, `noLanguage`, `elasticSchemas` | Creates a type |
+| `type.update` | `TYPE:UPDATE` | `id*`, `name`, `contentAllowed`, `tagAllowed`, `noLanguage`, `elasticSchemas` | Changes the given fields; `elasticSchemas` replaces the list |
 | `elasticSchema.list` | `ELASTICSCHEMA:VIEW` | `kind`, `id` | Schemas filtered by kind (`common`, `page`, `bloc`, `xeo`) or id |
 | `elasticSchema.create` | `ELASTICSCHEMA:CREATE` | `name*`, `kind`, `schema`, `view`, `mdMapping`, `active` | Creates a schema |
 | `elasticSchema.update` | `ELASTICSCHEMA:UPDATE` | `id*`, `name`, `kind`, `schema`, `view`, `mdMapping`, `active` | Changes the given fields |

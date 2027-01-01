@@ -49,12 +49,13 @@ class TypeRoundTripCest
         $type->save();
         $typeId = $type->getId();
 
-        $updated = (new Update(new TypeService(), new NullLogger()))->handle($typeId, 'rt-type-renamed', false, true, [
+        $updated = (new Update(new TypeService(), new NullLogger()))->handle($typeId, 'rt-type-renamed', false, true, true, [
             $schemaId,
         ]);
         $I->assertSame('rt-type-renamed', $updated['name']);
         $I->assertSame(false, $updated['contentAllowed']);
         $I->assertSame(true, $updated['tagAllowed']);
+        $I->assertSame(true, $updated['noLanguage']);
         $I->assertSame([
             [
                 'id' => $schemaId,
@@ -77,6 +78,11 @@ class TypeRoundTripCest
             ->queryScalar();
         $I->assertSame(1, (int) $tagAllowed);
 
+        $noLanguage = $this->db
+            ->createCommand('SELECT noLanguage FROM types WHERE id = ' . $typeId)
+            ->queryScalar();
+        $I->assertSame(1, (int) $noLanguage);
+
         $pivotCount = $this->db
             ->createCommand('SELECT COUNT(*) FROM types_elasticSchemas WHERE typeId = ' . $typeId . ' AND elasticSchemaId = ' . $schemaId)
             ->queryScalar();
@@ -89,6 +95,7 @@ class TypeRoundTripCest
             'handler' => null,
             'contentAllowed' => false,
             'tagAllowed' => true,
+            'noLanguage' => true,
             'elasticSchemas' => [
                 [
                     'id' => $schemaId,
@@ -98,7 +105,7 @@ class TypeRoundTripCest
         ];
         $I->assertContains($expected, $listed['items']);
 
-        $cleared = (new Update(new TypeService(), new NullLogger()))->handle($typeId, null, null, null, []);
+        $cleared = (new Update(new TypeService(), new NullLogger()))->handle($typeId, null, null, null, null, []);
         $I->assertSame([], $cleared['elasticSchemas']);
 
         $pivotCount = $this->db
@@ -119,7 +126,7 @@ class TypeRoundTripCest
         $schema->setName('ct-schema');
         $schema->save();
 
-        $created = (new Create(new TypeService(), new NullLogger()))->handle('ct-type', 'landing', true, false, [
+        $created = (new Create(new TypeService(), new NullLogger()))->handle('ct-type', 'landing', true, false, true, [
             $schema->getId(),
         ]);
         $typeId = $created['id'];
@@ -127,6 +134,7 @@ class TypeRoundTripCest
         $I->assertSame('landing', $created['handler']);
         $I->assertTrue($created['contentAllowed']);
         $I->assertFalse($created['tagAllowed']);
+        $I->assertTrue($created['noLanguage']);
         $I->assertSame([
             [
                 'id' => $schema->getId(),
@@ -139,12 +147,17 @@ class TypeRoundTripCest
             ->queryScalar();
         $I->assertSame('landing', $storedHandler);
 
+        $storedNoLanguage = $this->db
+            ->createCommand('SELECT noLanguage FROM types WHERE id = ' . $typeId)
+            ->queryScalar();
+        $I->assertSame(1, (int) $storedNoLanguage);
+
         $pivotCount = $this->db
             ->createCommand('SELECT COUNT(*) FROM types_elasticSchemas WHERE typeId = ' . $typeId)
             ->queryScalar();
         $I->assertSame(1, (int) $pivotCount);
 
-        $unknownSchema = (new Create(new TypeService(), new NullLogger()))->handle('ct-bad', null, true, true, [
+        $unknownSchema = (new Create(new TypeService(), new NullLogger()))->handle('ct-bad', null, true, true, false, [
             999999,
         ]);
         $I->assertInstanceOf(CallToolResult::class, $unknownSchema, 'unknown schema id refused');

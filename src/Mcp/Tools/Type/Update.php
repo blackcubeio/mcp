@@ -38,7 +38,7 @@ class Update
 
     public static function description(): string
     {
-        return 'Update a Type: its name, its contentAllowed/tagAllowed flags, and/or the list of ElasticSchemas its blocs may use (elasticSchemas replaces the whole list, [] clears it). Only the provided fields change. The handler and Type creation are managed in the admin. Returns the updated type.';
+        return 'Update a Type: its name, its contentAllowed/tagAllowed/noLanguage flags, and/or the list of ElasticSchemas its blocs may use (elasticSchemas replaces the whole list, [] clears it). Only the provided fields change. The handler and Type creation are managed in the admin. Returns the updated type.';
     }
 
     /**
@@ -65,6 +65,10 @@ class Update
                     'type' => 'boolean',
                     'description' => 'Whether tags may use this type',
                 ],
+                'noLanguage' => [
+                    'type' => 'boolean',
+                    'description' => 'Whether the language of an element of this type is left out of the request',
+                ],
                 'elasticSchemas' => [
                     'type' => 'array',
                     'items' => [
@@ -83,11 +87,11 @@ class Update
      * @param array<int, int>|null $elasticSchemas
      * @return array<string, mixed>|CallToolResult
      */
-    public function handle(int $id, ?string $name = null, ?bool $contentAllowed = null, ?bool $tagAllowed = null, ?array $elasticSchemas = null): array|CallToolResult
+    public function handle(int $id, ?string $name = null, ?bool $contentAllowed = null, ?bool $tagAllowed = null, ?bool $noLanguage = null, ?array $elasticSchemas = null): array|CallToolResult
     {
         $toolResult = null;
         try {
-            $toolResult = $this->typeService->update($id, $name, $contentAllowed, $tagAllowed, $elasticSchemas);
+            $toolResult = $this->typeService->update($id, $name, $contentAllowed, $tagAllowed, $noLanguage, $elasticSchemas);
         } catch (Throwable $e) {
             $this->logger->error($e->getMessage(), [
                 'exception' => $e,
