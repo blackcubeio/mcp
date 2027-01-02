@@ -65,6 +65,10 @@ class Create
                     'type' => 'boolean',
                     'description' => 'Whether Tags can use this type (default true)',
                 ],
+                'noLanguage' => [
+                    'type' => 'boolean',
+                    'description' => 'Whether the language of an element of this type is left out of the request, as for a page that redirects to a language (default false)',
+                ],
                 'elasticSchemas' => [
                     'type' => 'array',
                     'items' => [
@@ -83,11 +87,11 @@ class Create
      * @param array<int, int>|null $elasticSchemas
      * @return array<string, mixed>|CallToolResult
      */
-    public function handle(string $name, ?string $handler = null, bool $contentAllowed = true, bool $tagAllowed = true, ?array $elasticSchemas = null): array|CallToolResult
+    public function handle(string $name, ?string $handler = null, bool $contentAllowed = true, bool $tagAllowed = true, bool $noLanguage = false, ?array $elasticSchemas = null): array|CallToolResult
     {
         $toolResult = null;
         try {
-            $toolResult = $this->typeService->create($name, $handler, $contentAllowed, $tagAllowed, $elasticSchemas);
+            $toolResult = $this->typeService->create($name, $handler, $contentAllowed, $tagAllowed, $noLanguage, $elasticSchemas);
         } catch (Throwable $e) {
             $this->logger->error($e->getMessage(), [
                 'exception' => $e,

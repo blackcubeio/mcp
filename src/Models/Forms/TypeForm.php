@@ -32,6 +32,7 @@ class TypeForm extends BridgeFormModel
     protected ?string $handler = null;
     protected bool $contentAllowed = false;
     protected bool $tagAllowed = false;
+    protected bool $noLanguage = false;
 
     #[Bridge]
     public function setName(string $name): void
@@ -73,6 +74,16 @@ class TypeForm extends BridgeFormModel
     {
         return $this->tagAllowed;
     }
+    #[Bridge]
+    public function setNoLanguage(bool $noLanguage): void
+    {
+        $this->noLanguage = $noLanguage;
+    }
+    #[Bridge]
+    public function isNoLanguage(): bool
+    {
+        return $this->noLanguage;
+    }
 
     /**
      * {@inheritdoc}
@@ -81,6 +92,7 @@ class TypeForm extends BridgeFormModel
     {
         $this->contentAllowed = false;
         $this->tagAllowed = false;
+        $this->noLanguage = false;
         return parent::load($submittedValues, $scope);
     }
 
@@ -95,12 +107,14 @@ class TypeForm extends BridgeFormModel
                 'handler',
                 'contentAllowed',
                 'tagAllowed',
+                'noLanguage',
             ],
             'edit' => [
                 'name',
                 'handler',
                 'contentAllowed',
                 'tagAllowed',
+                'noLanguage',
             ],
         ];
     }
@@ -122,6 +136,9 @@ class TypeForm extends BridgeFormModel
                 new BooleanValue(),
             ],
             'tagAllowed' => [
+                new BooleanValue(),
+            ],
+            'noLanguage' => [
                 new BooleanValue(),
             ],
         ];

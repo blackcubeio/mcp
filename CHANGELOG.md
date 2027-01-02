@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.1.0] - 2027-01-01
+
+### Added
+
+- `type.create` and `type.update` take `noLanguage`, the option of a type that leaves the language of its elements
+  out of the request; `type.list` returns it.
+
+### Changed
+
+- Requires `blackcube/dcore` `^2.1`.
+
 ## [2.0.0] - 2026-12-23
 
 ### Changed
